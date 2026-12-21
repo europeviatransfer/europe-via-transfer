@@ -17,13 +17,37 @@ export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   const contactInfo = [
-    { icon: Phone, label: t('contact.phone'), value: siteConfig.phone, href: siteConfig.phoneHref },
-    { icon: Phone, label: t('contact.phone'), value: siteConfig.phone2, href: siteConfig.phone2Href },
-    { icon: Mail, label: t('contact.email'), value: siteConfig.email, href: `mailto:${siteConfig.email}` },
-    { icon: MessageCircle, label: t('contact.whatsapp'), value: siteConfig.whatsapp.replace('https://', ''), href: siteConfig.whatsapp },
-    { icon: MessageCircle, label: t('contact.whatsapp'), value: siteConfig.whatsapp2.replace('https://', ''), href: siteConfig.whatsapp2 },
-    { icon: Clock, label: t('contact.hours'), value: t('contact.hoursValue') },
-    { icon: MapPin, label: t('contact.address'), value: t('contact.addressValue') },
+    {
+      icon: Phone,
+      label: t('contact.phone'),
+      values: [
+        { value: siteConfig.phone, href: siteConfig.phoneHref },
+        { value: siteConfig.phone2, href: siteConfig.phone2Href },
+      ],
+    },
+    {
+      icon: MessageCircle,
+      label: t('contact.whatsapp'),
+      values: [
+        { value: siteConfig.phone, href: siteConfig.whatsapp },
+        { value: siteConfig.phone2, href: siteConfig.whatsapp2 },
+      ],
+    },
+    {
+      icon: Mail,
+      label: t('contact.email'),
+      values: [{ value: siteConfig.email, href: `mailto:${siteConfig.email}` }],
+    },
+    {
+      icon: Clock,
+      label: t('contact.hours'),
+      values: [{ value: t('contact.hoursValue'), href: '' }],
+    },
+    {
+      icon: MapPin,
+      label: t('contact.address'),
+      values: [{ value: t('contact.addressValue'), href: '' }],
+    },
   ]
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -72,28 +96,41 @@ export default function Contact() {
         />
         <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <div className="grid gap-px overflow-hidden border border-mist-300 bg-mist-300 sm:grid-cols-2">
+            <div className="space-y-px overflow-hidden border border-mist-300 bg-mist-300">
               {contactInfo.map(item => {
                 const Icon = item.icon
-                const inner = (
-                  <div className="flex items-center gap-4 bg-white p-6 transition-colors duration-500 hover:bg-mist-100">
+                return (
+                  <div
+                    key={item.label}
+                    className="flex items-center gap-4 bg-white p-6 transition-colors duration-500 hover:bg-mist-100"
+                  >
                     <span className="grid h-11 w-11 flex-shrink-0 place-items-center border border-gold-500/40 text-gold-600">
                       <Icon className="h-5 w-5" strokeWidth={1.5} />
                     </span>
                     <div>
                       <p className="text-[10px] uppercase tracking-widest text-ink-600">{item.label}</p>
-                      <p className="mt-0.5 font-serif text-base text-ink-900">{item.value}</p>
+                      <p className="mt-0.5 font-serif text-base text-ink-900">
+                        {item.values.map((entry, index) => (
+                          <span key={entry.value}>
+                            {index > 0 && '; '}
+                            {entry.href ? (
+                              <a
+                                href={entry.href}
+                                target={entry.href.startsWith('http') ? '_blank' : undefined}
+                                rel="noopener noreferrer"
+                                className="transition-colors hover:text-gold-600"
+                              >
+                                {entry.value}
+                              </a>
+                            ) : (
+                              entry.value
+                            )}
+                          </span>
+                        ))}
+                      </p>
                     </div>
                   </div>
                 )
-                if (item.href) {
-                  return (
-                    <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="block">
-                      {inner}
-                    </a>
-                  )
-                }
-                return <div key={item.label}>{inner}</div>
               })}
             </div>
             <div className="relative mt-6 aspect-[16/9] overflow-hidden border border-mist-300 bg-mist-100">
