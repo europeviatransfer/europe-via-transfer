@@ -18,6 +18,7 @@ export default function Contact() {
 
   const contactInfo = [
     { icon: Phone, label: t('contact.phone'), value: siteConfig.phone, href: siteConfig.phoneHref },
+    { icon: Phone, label: t('contact.phone'), value: siteConfig.phone2, href: siteConfig.phone2Href },
     { icon: Mail, label: t('contact.email'), value: siteConfig.email, href: `mailto:${siteConfig.email}` },
     { icon: MessageCircle, label: t('contact.whatsapp'), value: siteConfig.whatsapp.replace('https://', ''), href: siteConfig.whatsapp },
     { icon: Clock, label: t('contact.hours'), value: t('contact.hoursValue') },

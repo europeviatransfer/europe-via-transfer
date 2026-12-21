@@ -1,8 +1,10 @@
   export const siteConfig = {
-    phone: '+359 88 000 0000',
-    phoneHref: 'tel:+359880000000',
+    phone: '+359 87 892 6376',
+    phoneHref: 'tel:+359878926376',
+    phone2: '+359 89 392 1135',
+    phone2Href: 'tel:+359893921135',
     email: 'europeviatransfer@gmail.com',
-    whatsapp: 'https://wa.me/359880000000',
+    whatsapp: 'https://wa.me/359878926376',
     instagram: 'https://www.instagram.com/europeviatransfer',
     facebook: 'https://www.facebook.com/europeviatransfer',
     linkedin: 'https://www.linkedin.com/company/europe-via-transfer',

@@ -68,6 +68,7 @@ export default function Footer() {
             <h3 className="text-[11px] font-semibold uppercase tracking-widest2 text-gold-500">{t('footer.contactTitle')}</h3>
             <ul className="mt-5 space-y-3 text-sm text-mist-300">
               <li><a href={siteConfig.phoneHref} className="link-underline hover:text-white">{siteConfig.phone}</a></li>
+              <li><a href={siteConfig.phone2Href} className="link-underline hover:text-white">{siteConfig.phone2}</a></li>
               <li><a href={`mailto:${siteConfig.email}`} className="link-underline hover:text-white">{siteConfig.email}</a></li>
               <li className="text-mist-400">{t('contact.hoursValue')}</li>
             </ul>
