@@ -21,6 +21,7 @@ export default function Contact() {
     { icon: Phone, label: t('contact.phone'), value: siteConfig.phone2, href: siteConfig.phone2Href },
     { icon: Mail, label: t('contact.email'), value: siteConfig.email, href: `mailto:${siteConfig.email}` },
     { icon: MessageCircle, label: t('contact.whatsapp'), value: siteConfig.whatsapp.replace('https://', ''), href: siteConfig.whatsapp },
+    { icon: MessageCircle, label: t('contact.whatsapp'), value: siteConfig.whatsapp2.replace('https://', ''), href: siteConfig.whatsapp2 },
     { icon: Clock, label: t('contact.hours'), value: t('contact.hoursValue') },
     { icon: MapPin, label: t('contact.address'), value: t('contact.addressValue') },
   ]
