@@ -5,7 +5,7 @@
     phone2Href: 'tel:+359893921135',
     email: 'europeviatransfer@gmail.com',
     whatsapp: 'https://wa.me/359878926376',
-    whatsapp: 'https://wa.me/359893921135',
+    whatsapp2: 'https://wa.me/359893921135',
     instagram: 'https://www.instagram.com/europeviatransfer',
     facebook: 'https://www.facebook.com/europeviatransfer',
     linkedin: 'https://www.linkedin.com/company/europe-via-transfer',
