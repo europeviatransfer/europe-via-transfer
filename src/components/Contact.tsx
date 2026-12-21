@@ -72,7 +72,7 @@ export default function Contact() {
         />
         <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <div className="space-y-px overflow-hidden border border-mist-300 bg-mist-300">
+            <div className="grid gap-px overflow-hidden border border-mist-300 bg-mist-300 sm:grid-cols-2">
               {contactInfo.map(item => {
                 const Icon = item.icon
                 const inner = (
